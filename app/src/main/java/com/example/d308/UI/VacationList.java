@@ -14,9 +14,14 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.d308.R;
+import com.example.d308.database.Repository;
+import com.example.d308.entities.Excursion;
+import com.example.d308.entities.Vacation;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 public class VacationList extends AppCompatActivity {
+
+    private Repository repository;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,12 +54,19 @@ public class VacationList extends AppCompatActivity {
     }
 
 
-    //Method controls what happens when three dot menu items selected.
+    //Method controls what happens when menu items selected.
     @Override
     public boolean onOptionsItemSelected(MenuItem item){
-        //If sample data item selected, give little popup message.
         if(item.getItemId()==R.id.mysample){
-            Toast.makeText(VacationList.this, "put in sample data", Toast.LENGTH_LONG).show();
+            repository=new Repository(getApplication());
+
+            //Toast.makeText(VacationList.this, "put in sample data", Toast.LENGTH_LONG).show();
+
+            Vacation vacation= new Vacation(0,"Christmas Vacation", "Motel 6", "12/20/25","01/02/26");
+            repository.insert(vacation);
+
+            Excursion excursion=new Excursion(0,"Skiing","12/21/25",1);
+            repository.insert(excursion);
             return true;
         }
         if(item.getItemId()==android.R.id.home){
