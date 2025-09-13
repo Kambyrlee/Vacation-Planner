@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">D308</string>
+    <string name="main_activity_label">Main</string>
+    <string name="vacation_list_activity_label">Vacation List</string>
+    <string name="vacation_details_activity_label">Vacation Details</string>
+    <string name="excursion_details_activity_label">Excursion Details</string>
 </resources>
