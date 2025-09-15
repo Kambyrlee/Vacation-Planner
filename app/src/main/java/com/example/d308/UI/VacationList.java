@@ -12,12 +12,16 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.d308.R;
 import com.example.d308.database.Repository;
 import com.example.d308.entities.Excursion;
 import com.example.d308.entities.Vacation;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
+
+import java.util.List;
 
 public class VacationList extends AppCompatActivity {
 
@@ -37,6 +41,14 @@ public class VacationList extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+
+        RecyclerView recyclerView=findViewById(R.id.vacation_recycler_view);
+        repository=new Repository(getApplication());
+        List<Vacation> allVacations=repository.getnAllVacations();
+        final VacationAdapter vacationAdapter=new VacationAdapter(this);
+        recyclerView.setAdapter(vacationAdapter);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        vacationAdapter.setVacations(allVacations);
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -63,6 +75,9 @@ public class VacationList extends AppCompatActivity {
             //Toast.makeText(VacationList.this, "put in sample data", Toast.LENGTH_LONG).show();
 
             Vacation vacation= new Vacation(0,"Christmas Vacation", "Motel 6", "12/20/25","01/02/26");
+            repository.insert(vacation);
+
+            vacation = new Vacation(0,"Honeymoon","AirBnB", "05/19/2026","05/26/2026");
             repository.insert(vacation);
 
             Excursion excursion=new Excursion(0,"Skiing","12/21/25",1);

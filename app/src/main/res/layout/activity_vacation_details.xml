@@ -9,11 +9,12 @@
 
     <ScrollView
         android:id="@+id/scrollView3"
-        android:layout_width="409dp"
-        android:layout_height="250dp"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
         android:background="@color/happy_yellow"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -21,56 +22,84 @@
             android:orientation="vertical">
 
 
-            <!-- FIXME: Vacation details form creation
-             Use a nested LinearLayout
-             with android:orientation="horizontal"
-             to create details form. Also use EditText
-             for user data entry-->
-
-            <TextView
-                android:id="@+id/textView2"
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:paddingLeft="10dp"
-                android:paddingTop="10dp"
-                android:text="placeholder 1"
-                android:textColor="@color/black" />
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="10dp">
 
-            <TextView
-                android:id="@+id/textView3"
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:paddingLeft="10dp"
-                android:paddingTop="10dp"
-                android:text="placeholder 2"
-                android:textColor="@color/black" />
+                <TextView
+                    android:id="@+id/title_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:paddingEnd="10dp"
+                    android:text="Title:"
+                    android:textColor="@color/black" />
 
-            <TextView
-                android:id="@+id/textView4"
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:paddingLeft="10dp"
-                android:paddingTop="10dp"
-                android:text="placeholder 3"
-                android:textColor="@color/black" />
+                <EditText
+                    android:id="@+id/vacation_title_user"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:hint="Spring Break" />
+            </LinearLayout>
 
-            <TextView
-                android:id="@+id/textView5"
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:paddingLeft="10dp"
-                android:paddingTop="10dp"
-                android:text="placeholder 4"
-                android:textColor="@color/black" />
+                android:layout_height="75dp"
+                android:orientation="horizontal"
+                android:padding="10dp">
 
-            <TextView
-                android:id="@+id/textView6"
+                <TextView
+                    android:id="@+id/lodging_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:text="Lodging:"
+                    android:textColor="@color/black" />
+                <EditText
+                    android:id="@+id/vacation_lodging_user"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:hint="The Ritz" />
+            </LinearLayout>
+
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:paddingLeft="10dp"
-                android:paddingTop="10dp"
-                android:text="placeholder 5"
-                android:textColor="@color/black" />
+                android:layout_height="75dp"
+                android:orientation="horizontal"
+                android:padding="10dp">
+
+                <TextView
+                    android:id="@+id/start_date_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:text="Start Date:"
+                    android:textColor="@color/black" />
+                <EditText
+                    android:id="@+id/vacation_start_user"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:hint="04/12/2025" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="75dp"
+                android:orientation="horizontal"
+                android:padding="10dp">
+
+                <TextView
+                    android:id="@+id/end_date_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:text="End Date:"
+                    android:textColor="@color/black" />
+                <EditText
+                    android:id="@+id/vacation_end_user"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:hint="04/19/2025" />
+            </LinearLayout>
+
         </LinearLayout>
     </ScrollView>
 
@@ -88,5 +117,15 @@
         app:layout_constraintTop_toBottomOf="@+id/scrollView3"
         app:layout_constraintVertical_bias="1.0"
         app:srcCompat="@drawable/baseline_add_circle_24" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/excursion_recycler_view"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:padding="10dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/scrollView3" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
