@@ -2,6 +2,8 @@ package com.example.d308.UI;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.EditText;
 
@@ -15,6 +17,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.d308.R;
 import com.example.d308.database.Repository;
+import com.example.d308.entities.Vacation;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 public class VacationDetails extends AppCompatActivity {
@@ -37,16 +40,18 @@ public class VacationDetails extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_vacation_details);
 
-        FloatingActionButton fab=findViewById(R.id.floatingActionButton4);
+        FloatingActionButton fab = findViewById(R.id.floatingActionButton4);
 
-        editName=findViewById(R.id.vacation_title_user);
-        editLodging=findViewById(R.id.vacation_lodging_user);
-        editStartDate=findViewById(R.id.vacation_start_user);
-        editEndDate=findViewById(R.id.vacation_end_user);
-        title=getIntent().getStringExtra("title");
-        lodging=getIntent().getStringExtra("lodging");
-        start_date=getIntent().getStringExtra("start_date");
-        end_date=getIntent().getStringExtra("end_date");
+        vacationID = getIntent().getIntExtra("vacationID", -1);
+
+        editName = findViewById(R.id.vacation_title_user);
+        editLodging = findViewById(R.id.vacation_lodging_user);
+        editStartDate = findViewById(R.id.vacation_start_user);
+        editEndDate = findViewById(R.id.vacation_end_user);
+        title = getIntent().getStringExtra("title");
+        lodging = getIntent().getStringExtra("lodging");
+        start_date = getIntent().getStringExtra("start_date");
+        end_date = getIntent().getStringExtra("end_date");
         editName.setText(title);
         editLodging.setText(lodging);
         editStartDate.setText(start_date);
@@ -55,7 +60,7 @@ public class VacationDetails extends AppCompatActivity {
         fab.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent=new Intent(VacationDetails.this,ExcursionDetails.class);
+                Intent intent = new Intent(VacationDetails.this, ExcursionDetails.class);
                 startActivity(intent);
             }
         });
@@ -65,11 +70,42 @@ public class VacationDetails extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-        RecyclerView recyclerView=findViewById(R.id.excursion_recycler_view);
-        repository=new Repository(getApplication());
+        RecyclerView recyclerView = findViewById(R.id.excursion_recycler_view);
+        repository = new Repository(getApplication());
         final ExcursionAdapter excursionAdapter = new ExcursionAdapter(this);
         recyclerView.setAdapter(excursionAdapter);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         excursionAdapter.setExcursions(repository.getnAllExcursions());
+    }
+
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.menu_vacation_details, menu);
+        return true;
+    }
+
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == R.id.vacationsave) {
+            Vacation vacation;
+            if (vacationID == -1) {
+                if (repository.getnAllVacations().size() == 0) vacationID = 1;
+                else
+                    vacationID = repository.getnAllVacations().get(repository.getnAllVacations().size() - 1).getVacationID() + 1;
+                    vacation = new Vacation(0,
+                        editName.getText().toString(),
+                        editLodging.getText().toString(),
+                        editStartDate.getText().toString(),
+                        editEndDate.getText().toString()
+                        );
+                    repository.insert(vacation);
+                    this.finish();
+
+            }
+            else {
+                vacation = new Vacation(vacationID, editName.getText().toString(), editLodging.getText().toString(), editStartDate.getText().toString(), editEndDate.getText().toString());
+                repository.update(vacation);
+                this.finish();
+            }
+        }
+        return true;
     }
 }

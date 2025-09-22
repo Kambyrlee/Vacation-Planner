@@ -78,7 +78,7 @@
                     android:id="@+id/vacation_start_user"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:hint="04/12/2025" />
+                    android:hint="MM/DD/YYYY" />
             </LinearLayout>
 
             <LinearLayout
@@ -97,7 +97,7 @@
                     android:id="@+id/vacation_end_user"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:hint="04/19/2025" />
+                    android:hint="MM/DD/YYYY" />
             </LinearLayout>
 
         </LinearLayout>

@@ -90,4 +90,14 @@ public class VacationList extends AppCompatActivity {
         }
         return true;
     }
+    @Override
+    protected void onResume() {
+        super.onResume();
+        List<Vacation> allVacations=repository.getnAllVacations();
+        RecyclerView recyclerView=findViewById(R.id.vacation_recycler_view);
+        final VacationAdapter vacationAdapter= new VacationAdapter(this);
+        recyclerView.setAdapter(vacationAdapter);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        vacationAdapter.setVacations(allVacations);
+    }
 }
