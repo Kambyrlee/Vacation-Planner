@@ -134,4 +134,12 @@ public class Repository {
             e.printStackTrace();
         }
     }
+    public Vacation getVacationByID(int vacationID) {
+        List<Vacation> allVacations = getnAllVacations();
+        for (Vacation v : allVacations) {
+            if (v.getVacationID() == vacationID) return v;
+        }
+        return null;
+    }
+
 }

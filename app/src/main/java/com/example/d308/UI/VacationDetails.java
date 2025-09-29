@@ -160,6 +160,7 @@ public class VacationDetails extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(VacationDetails.this, ExcursionDetails.class);
+                intent.putExtra("vacationID", vacationID);
                 startActivity(intent);
             }
         });
@@ -196,6 +197,10 @@ public class VacationDetails extends AppCompatActivity {
     }
 
     public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId()==android.R.id.home){
+            this.finish();
+            return true;
+        }
         if (item.getItemId()==R.id.vacationnotify){
             String startFromScreen = editStartDate.getText().toString();
             String endFromScreen = editEndDate.getText().toString();

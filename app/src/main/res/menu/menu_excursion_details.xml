@@ -5,5 +5,7 @@
         android:id="@+id/excursionsave"/>
     <item android:title="Delete Excursion"
         android:id="@+id/excursiondelete"/>
+    <item android:title="Notify Me!"
+        android:id="@+id/excursionnotify"/>
 
 </menu>

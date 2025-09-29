@@ -20,6 +20,7 @@ public class MyReceiver extends BroadcastReceiver {
     public void onReceive(Context context, Intent intent) {
         String message = intent.getStringExtra("startExtra");
         String message2 = intent.getStringExtra("endExtra");
+        String excursionMessage = intent.getStringExtra("excursionExtra");
 
         String notificationText = null;
         String notificationTitle="Vacation Reminder";
@@ -29,6 +30,9 @@ public class MyReceiver extends BroadcastReceiver {
         }
         else if (message2 != null) {
             notificationText = message2;
+        }
+        else if (excursionMessage != null) {
+            notificationText = excursionMessage;
         }
 
         if (notificationText == null) return;
