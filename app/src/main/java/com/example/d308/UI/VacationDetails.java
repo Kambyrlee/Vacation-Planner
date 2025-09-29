@@ -6,6 +6,7 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.EditText;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -92,6 +93,59 @@ public class VacationDetails extends AppCompatActivity {
     }
 
     public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId()== R.id.vacationshare){
+
+            StringBuilder shareText = new StringBuilder();
+
+            shareText.append("✨Vacation Details✨\n");
+            shareText.append("Title: ").append(editName.getText().toString()).append("\n");
+            shareText.append("Lodging: ").append(editLodging.getText().toString()).append("\n");
+            shareText.append("Start Date: ").append(editStartDate.getText().toString()).append("\n");
+            shareText.append("End Date: ").append(editEndDate.getText().toString()).append("\n");
+
+            List<Excursion> shareExcursions = repository.getnAssociatedExcursions(vacationID);
+            if (shareExcursions != null && !shareExcursions.isEmpty()){
+                shareText.append("~Excursions~\n");
+                for (Excursion excursion : shareExcursions) {
+                    shareText.append("• ")
+                            .append(excursion.getExcursionTitle())
+                            .append("(")
+                            .append(excursion.getExcursionDate())
+                            .append(")\n");
+                }
+            }
+
+            Intent sentIntent = new Intent();
+            sentIntent.setAction(Intent.ACTION_SEND);
+
+            sentIntent.putExtra(Intent.EXTRA_TEXT, shareText.toString());
+            sentIntent.setType("text/plain");
+            Intent shareIntent=Intent.createChooser(sentIntent, null);
+            startActivity(shareIntent);
+            return true;
+        }
+        if (item.getItemId()==R.id.vacationdelete){
+            List<Excursion> associatedExcursions = repository.getnAssociatedExcursions(vacationID);
+
+            if (associatedExcursions != null && !associatedExcursions.isEmpty()){
+                Toast.makeText(this, "Unable to delete a vacation with associated excursions", Toast.LENGTH_LONG).show();
+            }
+            else {
+            Vacation vacation = new Vacation(
+                    vacationID,
+                    editName.getText().toString(),
+                    editLodging.getText().toString(),
+                    editStartDate.getText().toString(),
+                    editEndDate.getText().toString()
+            );
+            repository.delete(vacation);
+            Toast.makeText(this,"Vacation successfully deleted", Toast.LENGTH_SHORT).show();
+
+            this.finish();
+            return true;
+            }
+        }
+
         if (item.getItemId() == R.id.vacationsave) {
             Vacation vacation;
             if (vacationID == -1) {
