@@ -1,4 +1,5 @@
 package com.example.d308.entities;
+import androidx.annotation.NonNull;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
@@ -57,5 +58,11 @@ public class Vacation {
 
     public void setEndDate(String endDate) {
         this.endDate = endDate;
+    }
+
+    @NonNull
+    @Override
+    public String toString() {
+        return vacationTitle;
     }
 }

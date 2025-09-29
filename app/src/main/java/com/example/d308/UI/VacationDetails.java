@@ -17,8 +17,12 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.d308.R;
 import com.example.d308.database.Repository;
+import com.example.d308.entities.Excursion;
 import com.example.d308.entities.Vacation;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class VacationDetails extends AppCompatActivity {
     String title;
@@ -75,7 +79,11 @@ public class VacationDetails extends AppCompatActivity {
         final ExcursionAdapter excursionAdapter = new ExcursionAdapter(this);
         recyclerView.setAdapter(excursionAdapter);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        excursionAdapter.setExcursions(repository.getnAllExcursions());
+        List<Excursion> filteredExcursions = new ArrayList<>();
+        for (Excursion e : repository.getnAllExcursions()) {
+            if (e.getVacationID() == vacationID) filteredExcursions.add(e);
+        }
+        excursionAdapter.setExcursions(filteredExcursions);
     }
 
     public boolean onCreateOptionsMenu(Menu menu) {
@@ -90,12 +98,12 @@ public class VacationDetails extends AppCompatActivity {
                 if (repository.getnAllVacations().size() == 0) vacationID = 1;
                 else
                     vacationID = repository.getnAllVacations().get(repository.getnAllVacations().size() - 1).getVacationID() + 1;
-                    vacation = new Vacation(0,
-                        editName.getText().toString(),
-                        editLodging.getText().toString(),
-                        editStartDate.getText().toString(),
-                        editEndDate.getText().toString()
-                        );
+                vacation = new Vacation(0,
+                    editName.getText().toString(),
+                    editLodging.getText().toString(),
+                    editStartDate.getText().toString(),
+                    editEndDate.getText().toString()
+                    );
                     repository.insert(vacation);
                     this.finish();
 
@@ -107,5 +115,15 @@ public class VacationDetails extends AppCompatActivity {
             }
         }
         return true;
+    }
+    @Override
+    protected void onResume(){
+        super.onResume();
+        List<Excursion> associatedExcursions = repository.getnAssociatedExcursions(vacationID);
+        RecyclerView recyclerView=findViewById(R.id.excursion_recycler_view);
+        final ExcursionAdapter excursionAdapter = new ExcursionAdapter(this);
+        recyclerView.setAdapter(excursionAdapter);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        excursionAdapter.setExcursions(associatedExcursions);
     }
 }
