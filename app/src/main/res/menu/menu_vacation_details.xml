@@ -7,4 +7,6 @@
         android:id="@+id/vacationdelete"/>
     <item android:title="Share Vacation"
         android:id="@+id/vacationshare"/>
+    <item android:title="Notify Me!"
+        android:id="@+id/vacationnotify"/>
 </menu>

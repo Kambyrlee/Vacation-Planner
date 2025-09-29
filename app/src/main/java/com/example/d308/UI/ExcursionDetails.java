@@ -1,11 +1,13 @@
 package com.example.d308.UI;
 
+import android.app.DatePickerDialog;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.Spinner;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -28,7 +30,6 @@ public class ExcursionDetails extends AppCompatActivity {
     EditText editExcursionTitle;
     EditText editExcursionDate;
     Repository repository;
-
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -67,6 +68,19 @@ public class ExcursionDetails extends AppCompatActivity {
         return true;
     }
     public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId()==R.id.excursiondelete){
+            Excursion excursion = new Excursion(
+                    excursionID,
+                    editExcursionTitle.getText().toString(),
+                    editExcursionDate.getText().toString(),
+                    vacationID
+            );
+            repository.delete(excursion);
+            Toast.makeText(this, "Excursion successfully deleted", Toast.LENGTH_SHORT).show();
+
+            this.finish();
+            return true;
+        }
         if (item.getItemId()==R.id.excursionsave){
             Excursion excursion;
             Spinner spinner = findViewById(R.id.spinner);

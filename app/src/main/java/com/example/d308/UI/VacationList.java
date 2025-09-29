@@ -74,14 +74,21 @@ public class VacationList extends AppCompatActivity {
 
             //Toast.makeText(VacationList.this, "put in sample data", Toast.LENGTH_LONG).show();
 
-            Vacation vacation= new Vacation(0,"Christmas Vacation", "Motel 6", "12/20/25","01/02/26");
-            repository.insert(vacation);
+            new Thread(()-> {
 
-            vacation = new Vacation(0,"Honeymoon","AirBnB", "05/19/2026","05/26/2026");
-            repository.insert(vacation);
+                Vacation vacation= new Vacation(0,"Christmas Vacation", "Motel 6", "12/20/25","01/02/26");
+                repository.insert(vacation);
 
-            Excursion excursion=new Excursion(0,"Skiing","12/21/25",1);
-            repository.insert(excursion);
+                vacation = new Vacation(0,"Honeymoon","AirBnB", "05/19/2026","05/26/2026");
+                repository.insert(vacation);
+
+                Excursion excursion=new Excursion(0,"Skiing","12/21/25",1);
+                repository.insert(excursion);
+
+                runOnUiThread(this::onResume);
+
+            }).start();
+
             return true;
         }
         if(item.getItemId()==android.R.id.home){
