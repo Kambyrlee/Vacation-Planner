@@ -6,4 +6,9 @@
     </style>
 
     <style name="Theme.D308" parent="Base.Theme.D308" />
+
+    <style name="Theme.D308.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
 </resources>
